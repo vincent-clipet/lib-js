@@ -1,6 +1,6 @@
 {
   "name": "@vincent-clipet/lib-js",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Personal JS library, containing a bunch of utility functions",
   "main": "dist/cjs/index.js",
   "module": "./dist/esm/index.js",
@@ -20,7 +20,7 @@
     "build:cjs": "tsc -p tsconfig.cjs.json",
     "build:esm": "tsc -p tsconfig.esm.json",
     "build": "npm run build:cjs && npm run build:esm",
-    "publish": "npm publish --access public",
+    "push": "npm publish --access public",
     "prepublishOnly": "npm run build"
   },
   "repository": {
