@@ -1,0 +1,34 @@
+{
+  "name": "@vincent-clipet/lib-js",
+  "version": "0.1.1",
+  "description": "Personal JS library, containing a bunch of utility functions",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build": "tsc",
+    "publish": "npm publish --access public",
+    "prepublishOnly": "npm run build"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vincent-clipet/lib-js.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/vincent-clipet/lib-js/issues"
+  },
+  "homepage": "https://github.com/vincent-clipet/lib-js#readme"
+}
