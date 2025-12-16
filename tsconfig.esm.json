@@ -1,8 +1,6 @@
 {
   "extends": "./tsconfig.base.json",
   "compilerOptions": {
-    "module": "ESNext",
-    "outDir": "dist/esm",
-    "verbatimModuleSyntax": true
+    "outDir": "dist/esm"
   }
 }

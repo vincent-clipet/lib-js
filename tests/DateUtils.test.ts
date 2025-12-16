@@ -1,5 +1,5 @@
 import {describe, expect, it} from "vitest";
-import {greet} from "../src/DateUtils";
+import {greet} from "../src/DateUtils.js";
 
 describe("DateUtils", () => {
 
