@@ -9,4 +9,4 @@ Links :
 
 <hr>
 
-![Tests](https://github.com/vincent-clipet/lib-js/actions/workflows/tests.yml/badge.svg)
+![Tests](https://github.com/vincent-clipet/lib-js/actions/workflows/ci.yml/badge.svg)

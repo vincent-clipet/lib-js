@@ -1,6 +1,6 @@
 {
   "name": "@vincent-clipet/lib-js",
-  "version": "0.1.7",
+  "version": "0.1.8",
   "description": "Personal JS library, containing a bunch of utility functions",
   "main": "dist/cjs/index.js",
   "module": "./dist/esm/index.js",
