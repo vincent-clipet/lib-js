@@ -1,6 +1,7 @@
 import {describe, expect, it} from "vitest";
 import * as DateUtils from "../src/DateUtils.js";
 
+
 describe("DateUtils", () => {
 
     describe("is_date_between()", () => {
@@ -167,6 +168,35 @@ describe("DateUtils", () => {
             expect(DateUtils.get_range_week(new Date("2026-01-04")).map(e => e.getTime())).not.toEqual(expected);
             expect(DateUtils.get_range_week(new Date("2026-01-10 00:00:00")).map(e => e.getTime())).toEqual(expected);
             expect(DateUtils.get_range_week(new Date("2077-07-07")).map(e => e.getTime())).not.toEqual(expected);
+        });
+    });
+
+
+    describe("is_datestring()", () => {
+        it("should return true if the date is in a correct format & does exist", () => {
+            expect(DateUtils.is_datestring("2025-01-01")).toBe(true); // No timezone, no time
+            expect(DateUtils.is_datestring("2025-01-01 12:34:56")).toBe(true); // No timezone, with time
+            expect(DateUtils.is_datestring("2025-01-01T12:34:56Z")).toBe(true); // Empty timezone
+            expect(DateUtils.is_datestring("2025-01-01T12:34:56+00:00")).toBe(true); // Neutral timezone
+            expect(DateUtils.is_datestring("2025-01-01T12:34:56-05:00")).toBe(true); // Negative timezone
+            expect(DateUtils.is_datestring("2025-01-01T12:34:56+02:00")).toBe(true); // Positive timezone
+            expect(DateUtils.is_datestring("2025-01-01T12:34:56.123Z")).toBe(true); // with millis
+        });
+
+        it("should return false if the string is in an incorrect format", () => {
+            expect(DateUtils.is_datestring("01-01-2025")).toBe(false); // Reversed
+            expect(DateUtils.is_datestring("2025-01-01 99:00:00")).toBe(false); // invalid hours
+            expect(DateUtils.is_datestring("2025-01-01 00:99:00")).toBe(false); // invalid minutes
+            expect(DateUtils.is_datestring("2025-01-01 00:00:99")).toBe(false); // invalid seconds
+            expect(DateUtils.is_datestring("25-01-01 12:34:56")).toBe(false); // invalid year
+            expect(DateUtils.is_datestring("2025-19-01 12:34:56")).toBe(false); // invalid month
+            expect(DateUtils.is_datestring("2025-01-45 12:34:56")).toBe(false); // invalid day
+        });
+
+        it("should return false if the string is null or empty", () => {
+            expect(DateUtils.is_datestring("")).toBe(false);
+            expect(DateUtils.is_datestring(null)).toBe(false);
+            expect(DateUtils.is_datestring(undefined)).toBe(false);
         });
     });
 });

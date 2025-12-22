@@ -113,3 +113,26 @@ export function get_range_week(date: Date = new Date()): [Date, Date] {
 
     return [start, end];
 }
+
+
+/**
+ * Returns if the string given as parameter can be parsed as a date, and used to create a `new Date(str)` object.
+ *
+ * Supported formats :
+ * - "2025-01-01"
+ * - "2025-01-01 12:34:56"
+ * - "2025-01-01T12:34:56Z"
+ * - "2025-01-01T12:34:56-05:00"
+ */
+export function is_datestring(str: string): boolean {
+    const regex_date = /^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/; // "2025-01-01"
+    const regex_datetime = /^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01]) ([01]\d|2[0-3]):[0-5]\d:[0-5]\d$/; // "2025-01-01 12:34:56"
+    const regex_iso = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/; // "2025-01-01T12:34:56Z" or "2025-01-01T12:34:56-05:00"
+
+    if (!regex_date.test(str) && !regex_datetime.test(str) && !regex_iso.test(str)) {
+        return false;
+    }
+
+    const date = new Date(str);
+    return !isNaN(date.getTime());
+}
