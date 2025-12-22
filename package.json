@@ -30,7 +30,7 @@
     "test:run": "vitest run",
     "test:coverage": "vitest run --coverage",
 
-    "typedoc": "npx typedoc --tsconfig tsconfig.base.json src/index.ts --out typedoc"
+    "typedoc": "npx typedoc"
   },
   "repository": {
     "type": "git",
