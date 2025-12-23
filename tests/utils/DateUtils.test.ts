@@ -1,5 +1,5 @@
 import {describe, expect, it} from "vitest";
-import * as DateUtils from "../src/DateUtils.js";
+import * as DateUtils from "../../src/utils/DateUtils.js";
 
 
 describe("DateUtils", () => {

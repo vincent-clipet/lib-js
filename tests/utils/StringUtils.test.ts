@@ -1,5 +1,5 @@
 import {describe, expect, it} from "vitest";
-import * as StringUtils from "../src/StringUtils.js";
+import * as StringUtils from "../../src/utils/StringUtils.js";
 
 
 describe("StringUtils", () => {
