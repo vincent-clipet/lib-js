@@ -15,7 +15,7 @@ describe("DateUtils", () => {
         });
 
         it("should return false if the specified date is null", () => {
-            expect(DateUtils.is_date_between(null, date_start, date_end)).toBe(false);
+            expect(DateUtils.is_date_between(null as unknown as Date, date_start, date_end)).toBe(false);
         });
 
         it("should return true if the specified date is equal to the start date", () => {
@@ -31,21 +31,21 @@ describe("DateUtils", () => {
         it("should return true if one the date from the interval is null but the specified date is 'in half-range'", () => {
             const date_inside_range = new Date("2026-01-02 00:00:00");
             expect(DateUtils.is_date_between(date_inside_range, date_start, date_end)).toBe(true);
-            expect(DateUtils.is_date_between(date_inside_range, null, date_end)).toBe(true);
-            expect(DateUtils.is_date_between(date_inside_range, date_start, null)).toBe(true);
-            expect(DateUtils.is_date_between(date_inside_range, null, null)).toBe(true);
+            expect(DateUtils.is_date_between(date_inside_range, null as unknown as Date, date_end)).toBe(true);
+            expect(DateUtils.is_date_between(date_inside_range, date_start, null as unknown as Date)).toBe(true);
+            expect(DateUtils.is_date_between(date_inside_range, null as unknown as Date, null as unknown as Date)).toBe(true);
 
             const date_before_range = new Date("1970-01-01 00:00:00");
             expect(DateUtils.is_date_between(date_before_range, date_start, date_end)).toBe(false);
-            expect(DateUtils.is_date_between(date_before_range, null, date_end)).toBe(true);
-            expect(DateUtils.is_date_between(date_before_range, date_start, null)).toBe(false);
-            expect(DateUtils.is_date_between(date_before_range, null, null)).toBe(true);
+            expect(DateUtils.is_date_between(date_before_range, null as unknown as Date, date_end)).toBe(true);
+            expect(DateUtils.is_date_between(date_before_range, date_start, null as unknown as Date)).toBe(false);
+            expect(DateUtils.is_date_between(date_before_range, null as unknown as Date, null as unknown as Date)).toBe(true);
 
             const date_after_range = new Date("2040-01-01 00:00:00");
             expect(DateUtils.is_date_between(date_after_range, date_start, date_end)).toBe(false);
-            expect(DateUtils.is_date_between(date_after_range, null, date_end)).toBe(false);
-            expect(DateUtils.is_date_between(date_after_range, date_start, null)).toBe(true);
-            expect(DateUtils.is_date_between(date_after_range, null, null)).toBe(true);
+            expect(DateUtils.is_date_between(date_after_range, null as unknown as Date, date_end)).toBe(false);
+            expect(DateUtils.is_date_between(date_after_range, date_start, null as unknown as Date)).toBe(true);
+            expect(DateUtils.is_date_between(date_after_range, null as unknown as Date, null as unknown as Date)).toBe(true);
         });
     });
 
@@ -61,7 +61,7 @@ describe("DateUtils", () => {
         });
 
         it("should return false if the specified date is null", () => {
-            expect(DateUtils.is_date_between_strict(null, date_start, date_end)).toBe(false);
+            expect(DateUtils.is_date_between_strict(null as unknown as Date, date_start, date_end)).toBe(false);
         });
 
         it("should return true if the specified date is equal to the start date", () => {
@@ -77,21 +77,21 @@ describe("DateUtils", () => {
         it("should always return false if one the date from the interval is null'", () => {
             const date_inside_range = new Date("2026-01-02 00:00:00");
             expect(DateUtils.is_date_between_strict(date_inside_range, date_start, date_end)).toBe(true);
-            expect(DateUtils.is_date_between_strict(date_inside_range, null, date_end)).toBe(false);
-            expect(DateUtils.is_date_between_strict(date_inside_range, date_start, null)).toBe(false);
-            expect(DateUtils.is_date_between_strict(date_inside_range, null, null)).toBe(false);
+            expect(DateUtils.is_date_between_strict(date_inside_range, null as unknown as Date, date_end)).toBe(false);
+            expect(DateUtils.is_date_between_strict(date_inside_range, date_start, null as unknown as Date)).toBe(false);
+            expect(DateUtils.is_date_between_strict(date_inside_range, null as unknown as Date, null as unknown as Date)).toBe(false);
 
             const date_before_range = new Date("1970-01-01 00:00:00");
             expect(DateUtils.is_date_between_strict(date_before_range, date_start, date_end)).toBe(false);
-            expect(DateUtils.is_date_between_strict(date_before_range, null, date_end)).toBe(false);
-            expect(DateUtils.is_date_between_strict(date_before_range, date_start, null)).toBe(false);
-            expect(DateUtils.is_date_between_strict(date_before_range, null, null)).toBe(false);
+            expect(DateUtils.is_date_between_strict(date_before_range, null as unknown as Date, date_end)).toBe(false);
+            expect(DateUtils.is_date_between_strict(date_before_range, date_start, null as unknown as Date)).toBe(false);
+            expect(DateUtils.is_date_between_strict(date_before_range, null as unknown as Date, null as unknown as Date)).toBe(false);
 
             const date_after_range = new Date("2040-01-01 00:00:00");
             expect(DateUtils.is_date_between_strict(date_after_range, date_start, date_end)).toBe(false);
-            expect(DateUtils.is_date_between_strict(date_after_range, null, date_end)).toBe(false);
-            expect(DateUtils.is_date_between_strict(date_after_range, date_start, null)).toBe(false);
-            expect(DateUtils.is_date_between_strict(date_after_range, null, null)).toBe(false);
+            expect(DateUtils.is_date_between_strict(date_after_range, null as unknown as Date, date_end)).toBe(false);
+            expect(DateUtils.is_date_between_strict(date_after_range, date_start, null as unknown as Date)).toBe(false);
+            expect(DateUtils.is_date_between_strict(date_after_range, null as unknown as Date, null as unknown as Date)).toBe(false);
         });
     });
 
@@ -122,15 +122,15 @@ describe("DateUtils", () => {
         const expected = new Date("2026-01-01 00:00:00").getTime();
 
         it("should return an equivalent Date object if the string is in the proper format", () => {
-            expect(DateUtils.french_datestring_to_date("01-01-2026").getTime()).toBe(expected);
-            expect(DateUtils.french_datestring_to_date("01-01-26").getTime()).toBe(expected);
-            expect(DateUtils.french_datestring_to_date("01/01/2026").getTime()).toBe(expected);
-            expect(DateUtils.french_datestring_to_date("01/01/26").getTime()).toBe(expected);
+            expect(DateUtils.french_datestring_to_date("01-01-2026")!.getTime()).toBe(expected);
+            expect(DateUtils.french_datestring_to_date("01-01-26")!.getTime()).toBe(expected);
+            expect(DateUtils.french_datestring_to_date("01/01/2026")!.getTime()).toBe(expected);
+            expect(DateUtils.french_datestring_to_date("01/01/26")!.getTime()).toBe(expected);
             expect(DateUtils.french_datestring_to_date("2026-01-01")).toBe(null);
             expect(DateUtils.french_datestring_to_date("2026/01/01")).toBe(null);
             expect(DateUtils.french_datestring_to_date("2026-01-01 00:00:00")).toBe(null);
             expect(DateUtils.french_datestring_to_date("")).toBe(null);
-            expect(DateUtils.french_datestring_to_date(null)).toBe(null);
+            expect(DateUtils.french_datestring_to_date(null as unknown as string)).toBe(null);
         });
     });
 
@@ -195,8 +195,8 @@ describe("DateUtils", () => {
 
         it("should return false if the string is null or empty", () => {
             expect(DateUtils.is_datestring("")).toBe(false);
-            expect(DateUtils.is_datestring(null)).toBe(false);
-            expect(DateUtils.is_datestring(undefined)).toBe(false);
+            expect(DateUtils.is_datestring(null as unknown as string)).toBe(false);
+            expect(DateUtils.is_datestring(undefined as unknown as string)).toBe(false);
         });
     });
 });
